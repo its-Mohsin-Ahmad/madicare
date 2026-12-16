@@ -119,7 +119,7 @@ export const HomePage: React.FC = () => {
       {/* 1. HERO SECTION */}
       <section
         ref={heroRef}
-        className="relative bg-[#07182D] text-white min-h-[600px] lg:min-h-[650px] flex items-end pt-10 pb-0 overflow-hidden"
+        className="relative bg-[#07182D] text-white min-h-[70vh] flex items-end pt-8 pb-0 overflow-hidden"
       >
         {/* Radial glows matching reference */}
         <div className="absolute inset-0 pointer-events-none">
