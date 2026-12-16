@@ -73,9 +73,11 @@ const TESTIMONIALS = [
 
 export const HomePage: React.FC = () => {
   const trackRef = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Semi-circular cards continuous left scroll
       if (trackRef.current) {
         gsap.to(trackRef.current, {
           xPercent: -50,
@@ -84,38 +86,98 @@ export const HomePage: React.FC = () => {
           ease: 'none',
         });
       }
-    });
+
+      // Hero GSAP text reveal & entrance animations
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.hero-word', {
+        y: 70,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.15,
+      })
+        .from(
+          '.hero-teddy',
+          {
+            y: 45,
+            scale: 0.92,
+            opacity: 0,
+            duration: 0.95,
+          },
+          '-=0.65'
+        )
+        .from(
+          '.hero-copy',
+          {
+            y: 24,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.12,
+          },
+          '-=0.55'
+        );
+
+      // Gentle floating animation for medical plus icons
+      gsap.to('.hero-plus', {
+        y: -10,
+        duration: 2.6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        stagger: 0.4,
+      });
+    }, heroRef);
     return () => ctx.revert();
   }, []);
 
   return (
     <div className="overflow-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative bg-gradient-to-br from-[#07182D] via-[#0B2340] to-[#07182D] text-white min-h-[620px] flex items-center py-12 lg:py-16 overflow-hidden">
-        {/* Subtle radial glow behind teddy */}
+      <section
+        ref={heroRef}
+        className="relative bg-[#07182D] text-white min-h-[600px] lg:min-h-[650px] flex items-end pt-10 pb-0 overflow-hidden"
+      >
+        {/* Radial glows matching reference */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#168BEB]/15 blur-3xl" />
-          <div className="absolute top-20 right-16 w-12 h-12 rounded-xl border border-[#168BEB]/25 rotate-12 hidden md:block" />
-          <div className="absolute bottom-24 left-16 w-10 h-10 rounded-xl border border-[#FF791F]/25 -rotate-12 hidden md:block" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-[#FF791F]/12 blur-[110px]" />
+          <div className="absolute top-1/3 left-1/4 w-[380px] h-[380px] rounded-full bg-[#168BEB]/15 blur-[100px]" />
+
+          {/* Floating medical plus icons */}
+          <div className="hero-plus absolute top-[26%] right-[18%] hidden md:flex items-center gap-3 opacity-45">
+            <span className="text-5xl font-black text-[#168BEB] select-none">+</span>
+            <span className="text-3xl font-bold text-[#168BEB]/70 mt-8 select-none">+</span>
+          </div>
+          <div className="hero-plus absolute bottom-[30%] left-[15%] hidden md:flex items-center gap-3 opacity-40">
+            <span className="text-5xl font-black text-[#168BEB] select-none">+</span>
+            <span className="text-3xl font-bold text-[#168BEB]/70 mt-6 select-none">+</span>
+          </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-            {/* Left Column: Giant MEDI + tagline + CTA */}
-            <div className="lg:col-span-4 flex flex-col justify-between space-y-8 text-center lg:text-left">
-              <h1 className="font-['Playfair_Display',serif] text-6xl sm:text-7xl xl:text-8xl font-black tracking-tight text-[#FF791F] leading-none select-none">
-                MEDI
-              </h1>
-              <div className="space-y-4">
-                <p className="text-sm sm:text-base text-white/80 max-w-xs mx-auto lg:mx-0">
-                  Your Complete Hospital &amp; Modern Healthcare Management System.
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6">
+            {/* Left Column: Giant MADI + bottom-left tagline & CTA */}
+            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[540px] pb-10 text-center lg:text-left">
+              <div className="overflow-hidden">
+                <h1 className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl xl:text-[112px] font-black tracking-tight text-[#FF791F] leading-[0.9] select-none">
+                  MADI
+                </h1>
+              </div>
+
+              <div className="hero-copy space-y-4 mt-8 lg:mt-0">
+                <p className="text-sm sm:text-base text-white/85 max-w-xs mx-auto lg:mx-0 leading-relaxed">
+                  Your Complete Hospital
+                  <br />
+                  complete hospital management.
                 </p>
                 <div>
                   <Link to="/patient/book-appointment">
                     <Button
                       size="lg"
-                      className="rounded-full px-7"
-                      rightIcon={<ArrowRight className="w-4 h-4" />}
+                      className="rounded-full pl-6 pr-3 py-2.5 text-sm font-bold"
+                      rightIcon={
+                        <span className="w-7 h-7 rounded-full bg-[#07182D] text-white flex items-center justify-center ml-1">
+                          <ArrowRight className="w-4 h-4" />
+                        </span>
+                      }
                     >
                       Book a consultation
                     </Button>
@@ -124,22 +186,26 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Center Column: Teddy Bear Doctor */}
-            <div className="lg:col-span-4 flex justify-center relative">
+            {/* Center Column: Transparent Teddy Bear Doctor */}
+            <div className="lg:col-span-4 flex justify-center items-end relative z-20">
               <img
-                src="/images/hero-teddy.jpg"
+                src="/images/hero-teddy.png"
                 alt="MediCare HMS Doctor Mascot"
-                className="w-72 sm:w-80 lg:w-96 object-contain mix-blend-lighten drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)] select-none"
+                className="hero-teddy w-72 sm:w-80 lg:w-[410px] object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.55)] select-none"
               />
             </div>
 
             {/* Right Column: Description + Giant CARE */}
-            <div className="lg:col-span-4 flex flex-col justify-between space-y-8 text-center lg:text-right">
-              <p className="text-sm sm:text-base text-white/80 max-w-xs mx-auto lg:ml-auto lg:mr-0 leading-relaxed">
-                Whether you are seeking healthcare excellence, modern operations, or comprehensive care transformation.
-              </p>
-              <div className="font-['Playfair_Display',serif] text-6xl sm:text-7xl xl:text-8xl font-black tracking-tight text-[#FF791F] leading-none select-none">
-                CARE
+            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[540px] pb-8 text-center lg:text-left">
+              <div className="hero-copy lg:mt-28">
+                <p className="text-sm sm:text-base text-white/85 max-w-xs mx-auto lg:ml-auto lg:mr-0 leading-relaxed">
+                  Whether you are seeking healthcare excellence, modern operations, or comprehensive care transformation.
+                </p>
+              </div>
+              <div className="overflow-hidden mt-6 lg:mt-0">
+                <div className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl xl:text-[112px] font-black tracking-tight text-[#FF791F] leading-[0.9] select-none lg:text-right">
+                  CARE
+                </div>
               </div>
             </div>
           </div>
