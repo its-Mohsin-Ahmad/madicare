@@ -21,18 +21,18 @@ import {
 import { Button } from '../../components/common/Button';
 
 const ARC_CARDS = [
-  { title: 'Book Appointments', desc: 'Schedule your visit with ease.', icon: CalendarCheck, color: 'from-[#EAF2F9] to-white' },
-  { title: 'Patient Management', desc: 'Manage patient information.', icon: Users, color: 'from-[#DDF2FF] to-white' },
-  { title: 'Medical Records', desc: 'Access your health history.', icon: FileText, color: 'from-[#E6F7EF] to-white' },
-  { title: 'AI Medicine Scanner', desc: 'Scan and identify medicines.', icon: ScanLine, color: 'from-[#FFF3EB] to-white' },
-  { title: 'Disease Encyclopedia', desc: 'Explore disease information.', icon: BookOpen, color: 'from-[#0B2340] to-[#07182D]', dark: true },
-  { title: 'Video Consultation', desc: 'Consult doctors online.', icon: Video, color: 'from-[#DDF2FF] to-white' },
-  { title: 'Chat with Doctor', desc: 'Connect with medical pros.', icon: MessageSquare, color: 'from-[#E6F7EF] to-white' },
-  { title: 'Prescriptions', desc: 'Manage prescriptions easily.', icon: Pill, color: 'from-[#EAF2F9] to-white' },
-  { title: 'Doctor Directory', desc: 'Find the right specialist.', icon: Stethoscope, color: 'from-[#FFF3EB] to-white' },
-  { title: 'Health Tips', desc: 'Discover healthy insights.', icon: Activity, color: 'from-[#E6F7EF] to-white' },
-  { title: 'Lab Reports', desc: 'View your diagnostic reports.', icon: FlaskConical, color: 'from-[#DDF2FF] to-white' },
-  { title: 'Notifications', desc: 'Stay updated on your care.', icon: Bell, color: 'from-[#EAF2F9] to-white' },
+  { title: 'Book Appointments', desc: 'Schedule your visit with ease.', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Patient Management', desc: 'Manage patient information.', img: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Medical Records', desc: 'Access your health history.', img: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=400&q=80' },
+  { title: 'AI Medicine Scanner', desc: 'Scan and identify medicines.', img: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Disease Encyclopedia', desc: 'Explore disease information.', img: 'https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=400&q=80', dark: true },
+  { title: 'Video Consultation', desc: 'Consult doctors online.', img: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Chat with Doctor', desc: 'Connect with medical pros.', img: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Prescriptions', desc: 'Manage prescriptions easily.', img: 'https://images.unsplash.com/photo-1585435557343-3b092031a831?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Doctor Directory', desc: 'Find the right specialist.', img: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Health Tips', desc: 'Discover healthy insights.', img: 'https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Lab Reports', desc: 'View diagnostic reports.', img: 'https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=400&q=80' },
+  { title: 'Notifications', desc: 'Stay updated on your care.', img: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=400&q=80' },
 ];
 
 const HOW_IT_WORKS = [
@@ -152,12 +152,12 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-6">
-            {/* Left Column: Giant MADI + bottom-left tagline & CTA */}
-            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[540px] pb-10 text-center lg:text-left">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 [perspective:1200px]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-0">
+            {/* Left Column: Giant MADI (behind bear z-10) + bottom-left tagline & CTA */}
+            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[540px] pb-10 text-center lg:text-left relative z-10 lg:-mr-12">
               <div className="overflow-hidden">
-                <h1 className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl xl:text-[112px] font-black tracking-tight text-[#FF791F] leading-[0.9] select-none">
+                <h1 className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl xl:text-[128px] font-black tracking-tight text-[#FF791F] leading-[0.88] select-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]">
                   MADI
                 </h1>
               </div>
@@ -186,24 +186,24 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Center Column: Transparent Teddy Bear Doctor */}
+            {/* Center Column: Transparent Teddy Bear Doctor (in front z-20 with 3D depth) */}
             <div className="lg:col-span-4 flex justify-center items-end relative z-20">
               <img
                 src="/images/hero-teddy.png"
                 alt="MediCare HMS Doctor Mascot"
-                className="hero-teddy w-72 sm:w-80 lg:w-[410px] object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.55)] select-none"
+                className="hero-teddy w-72 sm:w-80 lg:w-[440px] object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.65)] select-none"
               />
             </div>
 
-            {/* Right Column: Description + Giant CARE */}
-            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[540px] pb-8 text-center lg:text-left">
+            {/* Right Column: Description + Giant CARE (behind bear z-10) */}
+            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[540px] pb-8 text-center lg:text-left relative z-10 lg:-ml-12">
               <div className="hero-copy lg:mt-28">
                 <p className="text-sm sm:text-base text-white/85 max-w-xs mx-auto lg:ml-auto lg:mr-0 leading-relaxed">
                   Whether you are seeking healthcare excellence, modern operations, or comprehensive care transformation.
                 </p>
               </div>
               <div className="overflow-hidden mt-6 lg:mt-0">
-                <div className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl xl:text-[112px] font-black tracking-tight text-[#FF791F] leading-[0.9] select-none lg:text-right">
+                <div className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl xl:text-[128px] font-black tracking-tight text-[#FF791F] leading-[0.88] select-none lg:text-right drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]">
                   CARE
                 </div>
               </div>
@@ -228,15 +228,13 @@ export const HomePage: React.FC = () => {
           {/* Subtle curved arc line */}
           <div className="absolute left-1/2 -translate-x-1/2 top-24 w-[1100px] h-[300px] rounded-t-full border-t-2 border-[#16A36A]/20 pointer-events-none" />
 
-          <div ref={trackRef} className="flex w-max gap-5 px-4">
+          <div ref={trackRef} className="flex w-max gap-4 px-4">
             {[...ARC_CARDS, ...ARC_CARDS].map((card, idx) => {
-              const Icon = card.icon;
-              // Create a gentle semi-circular arc offset & tilt
               const pos = idx % ARC_CARDS.length;
               const center = (ARC_CARDS.length - 1) / 2;
               const dist = pos - center;
-              const translateY = Math.pow(dist, 2) * 2.2;
-              const rotate = dist * 2.2;
+              const translateY = Math.pow(dist, 2) * 2.5;
+              const rotate = dist * 2.5;
 
               return (
                 <div
@@ -244,26 +242,28 @@ export const HomePage: React.FC = () => {
                   style={{
                     transform: `translateY(${translateY}px) rotate(${rotate}deg)`,
                   }}
-                  className={`w-52 sm:w-56 shrink-0 rounded-2xl p-5 border border-[#DCE6F0] shadow-[0_8px_24px_rgba(7,24,45,0.06)] bg-gradient-to-b ${card.color} ${
-                    card.dark ? 'text-white border-[#07182D]' : 'text-[#07182D]'
-                  } transition-transform duration-300 hover:scale-105`}
+                  className={`w-44 sm:w-48 h-64 shrink-0 rounded-2xl overflow-hidden border border-[#DCE6F0] shadow-[0_12px_28px_rgba(7,24,45,0.10)] flex flex-col justify-between transition-transform duration-300 hover:scale-105 ${
+                    card.dark ? 'bg-[#07182D] text-white border-[#07182D]' : 'bg-white text-[#07182D]'
+                  }`}
                 >
-                  <div className="flex items-center justify-between mb-4">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                        card.dark ? 'bg-[#FF791F] text-white' : 'bg-[#DDF2FF] text-[#0756A6]'
-                      }`}
-                    >
-                      <Icon className="w-5 h-5" />
+                  <div className="p-3.5 flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-xs sm:text-sm leading-tight truncate">{card.title}</h3>
+                      <p className={`text-[11px] mt-0.5 line-clamp-1 ${card.dark ? 'text-white/70' : 'text-[#52657A]'}`}>
+                        {card.desc}
+                      </p>
                     </div>
-                    <span className="w-7 h-7 rounded-full bg-[#FF791F] text-white flex items-center justify-center">
-                      <ArrowRight className="w-3.5 h-3.5" />
+                    <span className="w-6 h-6 rounded-full bg-[#FF791F] text-white flex items-center justify-center shrink-0">
+                      <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
-                  <h3 className="font-bold text-sm">{card.title}</h3>
-                  <p className={`text-xs mt-1 ${card.dark ? 'text-white/75' : 'text-[#52657A]'}`}>
-                    {card.desc}
-                  </p>
+                  <div className="h-40 w-full overflow-hidden">
+                    <img
+                      src={card.img}
+                      alt={card.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
               );
             })}
