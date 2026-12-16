@@ -155,9 +155,9 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 [perspective:1200px]">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-0">
             {/* Left Column: Giant MADI (behind bear z-10) + bottom-left tagline & CTA */}
-            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[540px] pb-10 text-center lg:text-left relative z-10 lg:-mr-12">
+            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[560px] pb-10 text-center lg:text-left relative z-10 lg:-mr-28">
               <div className="overflow-hidden">
-                <h1 className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl xl:text-[128px] font-black tracking-tight text-[#FF791F] leading-[0.88] select-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]">
+                <h1 className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl lg:text-[140px] xl:text-[175px] font-black tracking-tight text-[#FF791F] leading-[0.85] select-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)]">
                   MADI
                 </h1>
               </div>
@@ -191,19 +191,19 @@ export const HomePage: React.FC = () => {
               <img
                 src="/images/hero-teddy.png"
                 alt="MediCare HMS Doctor Mascot"
-                className="hero-teddy w-72 sm:w-80 lg:w-[440px] object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.65)] select-none"
+                className="hero-teddy w-72 sm:w-80 lg:w-[460px] object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.65)] select-none"
               />
             </div>
 
             {/* Right Column: Description + Giant CARE (behind bear z-10) */}
-            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[540px] pb-8 text-center lg:text-left relative z-10 lg:-ml-12">
-              <div className="hero-copy lg:mt-28">
+            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[560px] pb-8 text-center lg:text-left relative z-10 lg:-ml-28">
+              <div className="hero-copy lg:mt-28 lg:pl-16">
                 <p className="text-sm sm:text-base text-white/85 max-w-xs mx-auto lg:ml-auto lg:mr-0 leading-relaxed">
                   Whether you are seeking healthcare excellence, modern operations, or comprehensive care transformation.
                 </p>
               </div>
               <div className="overflow-hidden mt-6 lg:mt-0">
-                <div className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl xl:text-[128px] font-black tracking-tight text-[#FF791F] leading-[0.88] select-none lg:text-right drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]">
+                <div className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl lg:text-[140px] xl:text-[175px] font-black tracking-tight text-[#FF791F] leading-[0.85] select-none lg:text-right drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)]">
                   CARE
                 </div>
               </div>
