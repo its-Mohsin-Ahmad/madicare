@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Logo } from '../components/common/Logo';
 import { Button } from '../components/common/Button';
+import { MaskReveal } from '../components/common/Animations';
 import { useApp } from '../context/AppContext';
 
 export interface SidebarItem {
@@ -217,7 +218,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
         {/* Main Content Area */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          <Outlet />
+          <MaskReveal key={location.pathname}>
+            <Outlet />
+          </MaskReveal>
         </main>
       </div>
     </div>

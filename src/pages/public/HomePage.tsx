@@ -3,18 +3,6 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import {
   ArrowRight,
-  CalendarCheck,
-  FileText,
-  ScanLine,
-  Stethoscope,
-  Video,
-  MessageSquare,
-  Pill,
-  Users,
-  Activity,
-  FlaskConical,
-  Bell,
-  BookOpen,
   Star,
   CheckCircle2,
 } from 'lucide-react';
