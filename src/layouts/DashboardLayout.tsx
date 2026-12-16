@@ -12,6 +12,7 @@ import {
 import { Logo } from '../components/common/Logo';
 import { Button } from '../components/common/Button';
 import { MaskReveal } from '../components/common/Animations';
+import { ParticleWaveBackground } from '../components/common/ParticleWaveBackground';
 import { useApp } from '../context/AppContext';
 
 export interface SidebarItem {
@@ -58,7 +59,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex bg-[#F4F8FC]">
+    <div className="min-h-screen flex relative">
+      <ParticleWaveBackground />
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
@@ -128,7 +130,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       </aside>
 
       {/* Main Content Wrapper */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 relative z-10">
         {/* Top Navbar */}
         <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#DCE6F0] px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">

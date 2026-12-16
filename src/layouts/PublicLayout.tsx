@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, Mail, MapPin, HeartPulse } from 'lucide-react';
 import { Logo } from '../components/common/Logo';
 import { Button } from '../components/common/Button';
+import { ParticleWaveBackground } from '../components/common/ParticleWaveBackground';
 
 const NAV_LINKS = [
   { label: 'Services', to: '/services' },
@@ -19,7 +20,8 @@ export const PublicLayout: React.FC = () => {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F8FC]">
+    <div className="min-h-screen flex flex-col bg-[#F4F8FC] relative">
+      {location.pathname !== '/' && <ParticleWaveBackground />}
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 bg-[#07182D]/95 backdrop-blur-md border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
@@ -97,7 +99,7 @@ export const PublicLayout: React.FC = () => {
       </header>
 
       {/* Page Content */}
-      <main className="flex-1">
+      <main className="flex-1 relative z-10">
         <Outlet />
       </main>
 
