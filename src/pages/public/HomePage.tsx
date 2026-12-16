@@ -123,11 +123,10 @@ export const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <div className="overflow-hidden">
+    <div ref={heroRef as any} className="overflow-hidden">
       {/* 1. HERO SECTION */}
       <section
-        ref={heroRef}
-        className="relative bg-[#07182D] text-white min-h-[65vh] flex items-end pt-8 pb-0 overflow-hidden"
+        className="relative bg-[#07182D] text-white min-h-[60vh] flex items-end pt-6 pb-0 overflow-hidden"
       >
         {/* Radial glows matching reference */}
         <div className="absolute inset-0 pointer-events-none">
