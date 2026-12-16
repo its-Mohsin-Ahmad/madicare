@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+dist/
+.vite/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment & Secrets
+.env
+medicare-ai/.env
+
+# Uploads & Model Weights
+medicare-ai/uploads/
+medicare-ai/models/*.pt
+medicare-ai/models/*.onnx
+*.pt
+
+# Logs
+*.log
