@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
 import { Logo } from '../../components/common/Logo';
+import { HexGridBackground } from '../../components/common/HexGridBackground';
 import { Input, Checkbox } from '../../components/forms';
 import { useApp, type UserRole } from '../../context/AppContext';
 
@@ -14,6 +15,7 @@ export const LoginPage: React.FC = () => {
   const [password, setPassword] = useState('password123');
   const [showPass, setShowPass] = useState(false);
   const [remember, setRemember] = useState(true);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0, active: false });
   const { setRole, showToast } = useApp();
   const navigate = useNavigate();
 
@@ -119,8 +121,16 @@ export const LoginPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Right: Bento Showcase Panel */}
-        <div className="lg:col-span-6 bg-gradient-to-br from-[#07182D] via-[#0B2340] to-[#0756A6] rounded-3xl p-7 sm:p-10 text-white flex flex-col justify-between shadow-xl">
+        {/* Right: Bento Showcase Panel with Interactive Hex Grid */}
+        <div
+          onMouseMove={(e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+          }}
+          onMouseLeave={() => setMousePos((p) => ({ ...p, active: false }))}
+          className="relative overflow-hidden lg:col-span-6 bg-gradient-to-br from-[#07182D] via-[#0B2340] to-[#0756A6] rounded-3xl p-7 sm:p-10 text-white flex flex-col justify-between shadow-xl"
+        >
+          <HexGridBackground mousePos={mousePos} />
           <div>
             <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FF791F]/20 text-[#FF791F]">
               Smart Hospital Portal
