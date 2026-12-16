@@ -213,8 +213,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 2. SEMI-CIRCULAR ANIMATED CARDS MOVING TOWARDS LEFT */}
-      <section className="py-16 bg-gradient-to-b from-[#F4F8FC] to-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10">
+      <section className="py-20 bg-gradient-to-b from-[#F4F8FC] via-white to-[#F4F8FC] relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
           <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#DDF2FF] text-[#0756A6] mb-3">
             All-In-One Healthcare Suite
           </span>
@@ -223,18 +223,18 @@ export const HomePage: React.FC = () => {
           </h2>
         </div>
 
-        {/* Semi-circular arc track */}
-        <div className="relative w-full overflow-hidden py-8">
-          {/* Subtle curved arc line */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-24 w-[1100px] h-[300px] rounded-t-full border-t-2 border-[#16A36A]/20 pointer-events-none" />
+        {/* Semi-circular fan matching reference */}
+        <div className="relative w-full overflow-hidden py-14">
+          {/* Subtle curved arc line underneath */}
+          <div className="absolute left-1/2 -translate-x-1/2 top-44 w-[1050px] h-[520px] rounded-full border-t-2 border-[#16A36A]/25 pointer-events-none" />
 
-          <div ref={trackRef} className="flex w-max gap-4 px-4">
+          <div ref={trackRef} className="flex w-max items-center px-8">
             {[...ARC_CARDS, ...ARC_CARDS].map((card, idx) => {
               const pos = idx % ARC_CARDS.length;
               const center = (ARC_CARDS.length - 1) / 2;
               const dist = pos - center;
-              const translateY = Math.pow(dist, 2) * 2.5;
-              const rotate = dist * 2.5;
+              const translateY = Math.pow(dist, 2) * 5.2;
+              const rotate = dist * 6.5;
 
               return (
                 <div
@@ -242,18 +242,20 @@ export const HomePage: React.FC = () => {
                   style={{
                     transform: `translateY(${translateY}px) rotate(${rotate}deg)`,
                   }}
-                  className={`w-44 sm:w-48 h-64 shrink-0 rounded-2xl overflow-hidden border border-[#DCE6F0] shadow-[0_12px_28px_rgba(7,24,45,0.10)] flex flex-col justify-between transition-transform duration-300 hover:scale-105 ${
-                    card.dark ? 'bg-[#07182D] text-white border-[#07182D]' : 'bg-white text-[#07182D]'
+                  className={`-ml-3 first:ml-0 w-40 sm:w-44 h-60 shrink-0 rounded-2xl overflow-hidden border shadow-[0_14px_32px_rgba(7,24,45,0.12)] flex flex-col justify-between transition-transform duration-300 hover:scale-110 hover:z-30 ${
+                    card.dark
+                      ? 'bg-[#07182D] text-white border-[#07182D]'
+                      : 'bg-white text-[#07182D] border-[#DCE6F0]'
                   }`}
                 >
-                  <div className="p-3.5 flex items-start justify-between gap-2">
+                  <div className="p-3 flex items-start justify-between gap-1.5">
                     <div className="min-w-0">
-                      <h3 className="font-bold text-xs sm:text-sm leading-tight truncate">{card.title}</h3>
-                      <p className={`text-[11px] mt-0.5 line-clamp-1 ${card.dark ? 'text-white/70' : 'text-[#52657A]'}`}>
+                      <h3 className="font-bold text-xs leading-tight truncate">{card.title}</h3>
+                      <p className={`text-[10px] mt-0.5 line-clamp-1 ${card.dark ? 'text-white/70' : 'text-[#52657A]'}`}>
                         {card.desc}
                       </p>
                     </div>
-                    <span className="w-6 h-6 rounded-full bg-[#FF791F] text-white flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-[#FF791F] text-white flex items-center justify-center shrink-0 shadow-xs">
                       <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
