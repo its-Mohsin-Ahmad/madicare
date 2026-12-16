@@ -69,9 +69,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         />
       )}
 
-      {/* Left Sidebar */}
+      {/* Left Sidebar (Fixed on desktop with internal scrolling) */}
       <aside
-        className={`fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-50 w-64 bg-[#07182D] text-white flex flex-col shrink-0 transition-transform duration-200 ${
+        className={`fixed top-0 left-0 h-screen z-50 w-64 bg-[#07182D] text-white flex flex-col shrink-0 transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -130,7 +130,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       </aside>
 
       {/* Main Content Wrapper */}
-      <div className="flex-1 flex flex-col min-w-0 relative z-10">
+      <div className="flex-1 flex flex-col min-w-0 relative z-10 lg:pl-64">
         {/* Top Navbar */}
         <header className="sticky top-0 z-30 h-16 bg-white border-b border-[#DCE6F0] px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
