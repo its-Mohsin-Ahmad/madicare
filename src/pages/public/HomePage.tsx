@@ -255,7 +255,7 @@ export const HomePage: React.FC = () => {
           </h2>
         </div>
 
-        <div className="relative max-w-6xl mx-auto px-4 h-[360px] flex items-center justify-center z-10">
+        <div className="relative w-full max-w-6xl mx-auto px-4 h-[360px] flex items-center justify-center z-10 overflow-hidden">
           {ARC_CARDS.map((card, idx) => {
             const total = ARC_CARDS.length;
             let offset = idx - activeIdx;
