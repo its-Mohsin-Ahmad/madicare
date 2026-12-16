@@ -99,7 +99,7 @@ export const PublicLayout: React.FC = () => {
       </header>
 
       {/* Page Content */}
-      <main className="flex-1 relative z-10">
+      <main className={`flex-1 relative z-10 ${location.pathname !== '/' ? 'dark-wave-canvas' : ''}`}>
         <Outlet />
       </main>
 

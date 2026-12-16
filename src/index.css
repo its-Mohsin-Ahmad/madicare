@@ -48,6 +48,13 @@
   width: 7px;
   height: 7px;
 }
+
+/* Make main page headings white over the dark ParticleWaveBackground (except inside white/glassy cards) */
+.dark-wave-canvas h1,
+.dark-wave-canvas > div > h2,
+.dark-wave-canvas > div > div > h1 {
+  color: #ffffff;
+}
 ::-webkit-scrollbar-track {
   background: #EAF2F9;
 }
