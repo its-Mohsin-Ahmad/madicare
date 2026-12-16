@@ -191,8 +191,8 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Center Column: Transparent Teddy Bear Doctor (in front z-20) */}
-            <div className="lg:col-span-4 flex justify-center items-end relative z-20">
+            {/* Center Column: Transparent Teddy Bear Doctor (centered over MADICARE) */}
+            <div className="lg:col-span-4 lg:h-[460px] flex justify-center items-center relative z-20">
               <img
                 src="/images/hero-teddy.png"
                 alt="MediCare HMS Doctor Mascot"
