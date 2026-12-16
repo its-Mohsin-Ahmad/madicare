@@ -60,21 +60,18 @@ const TESTIMONIALS = [
 ];
 
 export const HomePage: React.FC = () => {
-  const trackRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const [activeIdx, setActiveIdx] = React.useState(2);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % ARC_CARDS.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Semi-circular cards continuous left scroll
-      if (trackRef.current) {
-        gsap.to(trackRef.current, {
-          xPercent: -50,
-          repeat: -1,
-          duration: 32,
-          ease: 'none',
-        });
-      }
-
       // Hero GSAP text reveal & entrance animations
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       tl.from('.hero-word', {
@@ -200,64 +197,73 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. SEMI-CIRCULAR ANIMATED CARDS MOVING TOWARDS LEFT */}
-      <section className="py-20 bg-gradient-to-b from-[#F4F8FC] via-white to-[#F4F8FC] relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12">
-          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#DDF2FF] text-[#0756A6] mb-3">
+      {/* 2. 3D COVERFLOW SPOTLIGHT CAROUSEL */}
+      <section className="py-20 bg-[#050D1A] text-white relative overflow-hidden">
+        {/* Subtle radial spotlight behind center card */}
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+          <div className="w-[520px] h-[360px] rounded-full bg-[#FF791F]/20 blur-[120px]" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-12 relative z-10">
+          <span className="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FF791F]/20 text-[#FF791F] mb-3">
             All-In-One Healthcare Suite
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#07182D]">
+          <h2 className="text-2xl sm:text-3xl font-bold text-white">
             Everything You Need in One Connected Platform
           </h2>
         </div>
 
-        {/* Semi-circular fan matching reference */}
-        <div className="relative w-full overflow-hidden py-14">
-          {/* Subtle curved arc line underneath */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-44 w-[1050px] h-[520px] rounded-full border-t-2 border-[#16A36A]/25 pointer-events-none" />
+        <div className="relative max-w-6xl mx-auto px-4 h-[360px] flex items-center justify-center z-10">
+          {ARC_CARDS.map((card, idx) => {
+            const total = ARC_CARDS.length;
+            let offset = idx - activeIdx;
+            if (offset > total / 2) offset -= total;
+            if (offset < -total / 2) offset += total;
 
-          <div ref={trackRef} className="flex w-max items-center px-8">
-            {[...ARC_CARDS, ...ARC_CARDS].map((card, idx) => {
-              const pos = idx % ARC_CARDS.length;
-              const center = (ARC_CARDS.length - 1) / 2;
-              const dist = pos - center;
-              const translateY = Math.pow(dist, 2) * 5.2;
-              const rotate = dist * 6.5;
+            const abs = Math.abs(offset);
+            if (abs > 2) return null;
 
-              return (
-                <div
-                  key={idx}
-                  style={{
-                    transform: `translateY(${translateY}px) rotate(${rotate}deg)`,
-                  }}
-                  className={`-ml-3 first:ml-0 w-40 sm:w-44 h-60 shrink-0 rounded-2xl overflow-hidden border shadow-[0_14px_32px_rgba(7,24,45,0.12)] flex flex-col justify-between transition-transform duration-300 hover:scale-110 hover:z-30 ${
-                    card.dark
-                      ? 'bg-[#07182D] text-white border-[#07182D]'
-                      : 'bg-white text-[#07182D] border-[#DCE6F0]'
-                  }`}
-                >
-                  <div className="p-3 flex items-start justify-between gap-1.5">
-                    <div className="min-w-0">
-                      <h3 className="font-bold text-xs leading-tight truncate">{card.title}</h3>
-                      <p className={`text-[10px] mt-0.5 line-clamp-1 ${card.dark ? 'text-white/70' : 'text-[#52657A]'}`}>
-                        {card.desc}
-                      </p>
-                    </div>
-                    <span className="w-5 h-5 rounded-full bg-[#FF791F] text-white flex items-center justify-center shrink-0 shadow-xs">
-                      <ArrowRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                  <div className="h-40 w-full overflow-hidden">
-                    <img
-                      src={card.img}
-                      alt={card.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+            const scale = offset === 0 ? 1.08 : abs === 1 ? 0.86 : 0.72;
+            const translateX = offset * 210;
+            const opacity = offset === 0 ? 1 : abs === 1 ? 0.75 : 0.4;
+            const zIndex = offset === 0 ? 30 : abs === 1 ? 20 : 10;
+
+            return (
+              <div
+                key={card.title}
+                onClick={() => setActiveIdx(idx)}
+                style={{
+                  transform: `translateX(${translateX}px) scale(${scale})`,
+                  opacity,
+                  zIndex,
+                }}
+                className="absolute w-56 sm:w-64 h-80 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 ease-out shadow-[0_24px_60px_rgba(0,0,0,0.75)] border border-white/15"
+              >
+                <img
+                  src={card.img}
+                  alt={card.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07182D] via-[#07182D]/30 to-transparent" />
+
+                {/* Top badges */}
+                <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                  <span className="w-7 h-7 rounded-full bg-[#FF791F] text-white flex items-center justify-center shadow-md">
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-black/50 backdrop-blur-xs text-xs font-bold text-white flex items-center gap-1">
+                    4.9 <Star className="w-3 h-3 fill-[#FF791F] text-[#FF791F]" />
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Bottom title & subtitle */}
+                <div className="absolute bottom-4 left-4 right-4 text-left">
+                  <h3 className="text-base font-bold text-white leading-tight">{card.title}</h3>
+                  <p className="text-xs text-white/75 mt-1">{card.desc}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
