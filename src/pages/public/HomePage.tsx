@@ -110,24 +110,16 @@ export const HomePage: React.FC = () => {
         ease: 'sine.inOut',
         stagger: 0.4,
       });
-
-      // Endless left-moving marquee ribbon
-      gsap.to('.marquee-track', {
-        xPercent: -50,
-        repeat: -1,
-        duration: 22,
-        ease: 'none',
-      });
     }, heroRef);
     return () => ctx.revert();
   }, []);
 
   return (
     <div className="overflow-hidden">
-      {/* 1. HERO SECTION (70vh) */}
+      {/* 1. HERO SECTION */}
       <section
         ref={heroRef}
-        className="relative bg-[#07182D] text-white min-h-[70vh] flex items-end pt-8 pb-0 overflow-hidden"
+        className="relative bg-[#07182D] text-white min-h-[600px] lg:min-h-[650px] flex items-end pt-10 pb-0 overflow-hidden"
       >
         {/* Radial glows matching reference */}
         <div className="absolute inset-0 pointer-events-none">
@@ -203,33 +195,6 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
         </div>
-
-        {/* Endless Orange Marquee Ribbon close to bear */}
-        <div className="relative z-30 w-full bg-[#FF791F] text-[#07182D] py-3 border-y border-[#07182D]/15 -mt-3 overflow-hidden shadow-lg">
-          <div className="marquee-track flex w-max items-center gap-8 font-bold text-sm sm:text-base tracking-wide whitespace-nowrap">
-            {[
-              'Appointment Booking',
-              'AI Medicine Scanner',
-              'OCR Medical Records',
-              'Video Consultation',
-              'Electronic Prescriptions',
-              'Lab Reports',
-              '24/7 Emergency Care',
-              'Appointment Booking',
-              'AI Medicine Scanner',
-              'OCR Medical Records',
-              'Video Consultation',
-              'Electronic Prescriptions',
-              'Lab Reports',
-              '24/7 Emergency Care',
-            ].map((item, i) => (
-              <span key={i} className="inline-flex items-center gap-8">
-                <span>{item}</span>
-                <span className="text-[#07182D] text-lg">✸</span>
-              </span>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* 2. 3D COVERFLOW SPOTLIGHT CAROUSEL */}
@@ -300,33 +265,6 @@ export const HomePage: React.FC = () => {
             );
           })}
         </div>
-
-        {/* Endless Orange Marquee Ribbon close to bear */}
-        <div className="relative z-30 w-full bg-[#FF791F] text-[#07182D] py-3 border-y border-[#07182D]/15 -mt-3 overflow-hidden shadow-lg">
-          <div className="marquee-track flex w-max items-center gap-8 font-bold text-sm sm:text-base tracking-wide whitespace-nowrap">
-            {[
-              'Appointment Booking',
-              'AI Medicine Scanner',
-              'OCR Medical Records',
-              'Video Consultation',
-              'Electronic Prescriptions',
-              'Lab Reports',
-              '24/7 Emergency Care',
-              'Appointment Booking',
-              'AI Medicine Scanner',
-              'OCR Medical Records',
-              'Video Consultation',
-              'Electronic Prescriptions',
-              'Lab Reports',
-              '24/7 Emergency Care',
-            ].map((item, i) => (
-              <span key={i} className="inline-flex items-center gap-8">
-                <span>{item}</span>
-                <span className="text-[#07182D] text-lg">✸</span>
-              </span>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* 3. HOW IT WORKS SECTION */}
@@ -357,33 +295,6 @@ export const HomePage: React.FC = () => {
                   <CheckCircle2 className="w-4 h-4" /> Instant Frontend Demo
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Endless Orange Marquee Ribbon close to bear */}
-        <div className="relative z-30 w-full bg-[#FF791F] text-[#07182D] py-3 border-y border-[#07182D]/15 -mt-3 overflow-hidden shadow-lg">
-          <div className="marquee-track flex w-max items-center gap-8 font-bold text-sm sm:text-base tracking-wide whitespace-nowrap">
-            {[
-              'Appointment Booking',
-              'AI Medicine Scanner',
-              'OCR Medical Records',
-              'Video Consultation',
-              'Electronic Prescriptions',
-              'Lab Reports',
-              '24/7 Emergency Care',
-              'Appointment Booking',
-              'AI Medicine Scanner',
-              'OCR Medical Records',
-              'Video Consultation',
-              'Electronic Prescriptions',
-              'Lab Reports',
-              '24/7 Emergency Care',
-            ].map((item, i) => (
-              <span key={i} className="inline-flex items-center gap-8">
-                <span>{item}</span>
-                <span className="text-[#07182D] text-lg">✸</span>
-              </span>
             ))}
           </div>
         </div>
@@ -418,33 +329,6 @@ export const HomePage: React.FC = () => {
                   <p className="text-xs text-[#52657A]">{t.role}</p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Endless Orange Marquee Ribbon close to bear */}
-        <div className="relative z-30 w-full bg-[#FF791F] text-[#07182D] py-3 border-y border-[#07182D]/15 -mt-3 overflow-hidden shadow-lg">
-          <div className="marquee-track flex w-max items-center gap-8 font-bold text-sm sm:text-base tracking-wide whitespace-nowrap">
-            {[
-              'Appointment Booking',
-              'AI Medicine Scanner',
-              'OCR Medical Records',
-              'Video Consultation',
-              'Electronic Prescriptions',
-              'Lab Reports',
-              '24/7 Emergency Care',
-              'Appointment Booking',
-              'AI Medicine Scanner',
-              'OCR Medical Records',
-              'Video Consultation',
-              'Electronic Prescriptions',
-              'Lab Reports',
-              '24/7 Emergency Care',
-            ].map((item, i) => (
-              <span key={i} className="inline-flex items-center gap-8">
-                <span>{item}</span>
-                <span className="text-[#07182D] text-lg">✸</span>
-              </span>
             ))}
           </div>
         </div>
