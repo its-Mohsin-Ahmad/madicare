@@ -110,6 +110,14 @@ export const HomePage: React.FC = () => {
         ease: 'sine.inOut',
         stagger: 0.4,
       });
+
+      // Endless left-moving marquee ribbon
+      gsap.to('.marquee-track', {
+        xPercent: -50,
+        repeat: -1,
+        duration: 22,
+        ease: 'none',
+      });
     }, heroRef);
     return () => ctx.revert();
   }, []);
@@ -119,7 +127,7 @@ export const HomePage: React.FC = () => {
       {/* 1. HERO SECTION */}
       <section
         ref={heroRef}
-        className="relative bg-[#07182D] text-white min-h-[70vh] flex items-end pt-8 pb-0 overflow-hidden"
+        className="relative bg-[#07182D] text-white min-h-[65vh] flex items-end pt-8 pb-0 overflow-hidden"
       >
         {/* Radial glows matching reference */}
         <div className="absolute inset-0 pointer-events-none">
@@ -196,6 +204,33 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Endless Orange Marquee Ribbon below Hero */}
+      <div className="relative z-30 w-full bg-[#FF791F] text-[#07182D] py-3 border-y border-[#07182D]/15 overflow-hidden shadow-lg">
+        <div className="marquee-track flex w-max items-center gap-8 font-bold text-sm sm:text-base tracking-wide whitespace-nowrap">
+          {[
+            'Appointment Booking',
+            'AI Medicine Scanner',
+            'OCR Medical Records',
+            'Video Consultation',
+            'Electronic Prescriptions',
+            'Lab Reports',
+            '24/7 Emergency Care',
+            'Appointment Booking',
+            'AI Medicine Scanner',
+            'OCR Medical Records',
+            'Video Consultation',
+            'Electronic Prescriptions',
+            'Lab Reports',
+            '24/7 Emergency Care',
+          ].map((item, i) => (
+            <span key={i} className="inline-flex items-center gap-8">
+              <span>{item}</span>
+              <span className="text-[#07182D] text-lg">✸</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* 2. 3D COVERFLOW SPOTLIGHT CAROUSEL */}
       <section className="py-20 bg-[#050D1A] text-white relative overflow-hidden">
