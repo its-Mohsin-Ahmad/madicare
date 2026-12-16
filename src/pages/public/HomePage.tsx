@@ -153,16 +153,21 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 [perspective:1200px]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-0">
-            {/* Left Column: Giant MADI (behind bear z-10) + bottom-left tagline & CTA */}
-            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[560px] pb-10 text-center lg:text-left relative z-10 lg:-mr-28">
-              <div className="overflow-hidden">
-                <h1 className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl lg:text-[140px] xl:text-[175px] font-black tracking-tight text-[#FF791F] leading-[0.85] select-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)]">
-                  MADI
-                </h1>
-              </div>
+          {/* Giant MADICARE in ONE horizontal line behind the bear */}
+          <div className="hidden lg:flex items-center justify-center absolute inset-x-0 top-1/2 -translate-y-1/2 z-10 pointer-events-none overflow-hidden">
+            <h1 className="hero-word font-['Outfit',sans-serif] text-[135px] xl:text-[175px] font-black tracking-tight text-[#FF791F] leading-none uppercase select-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)] whitespace-nowrap">
+              MADICARE
+            </h1>
+          </div>
 
-              <div className="hero-copy space-y-4 mt-8 lg:mt-0">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-0 relative">
+            {/* Left Column: bottom-left tagline & CTA */}
+            <div className="lg:col-span-4 flex flex-col justify-end lg:h-[460px] pb-10 text-center lg:text-left relative z-30">
+              <h1 className="lg:hidden hero-word font-['Outfit',sans-serif] text-5xl sm:text-7xl font-black tracking-tight text-[#FF791F] leading-none uppercase select-none mb-6">
+                MADICARE
+              </h1>
+
+              <div className="hero-copy space-y-4">
                 <p className="text-sm sm:text-base text-white/85 max-w-xs mx-auto lg:mx-0 leading-relaxed">
                   Your Complete Hospital
                   <br />
@@ -186,26 +191,21 @@ export const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Center Column: Transparent Teddy Bear Doctor (in front z-20 with 3D depth) */}
+            {/* Center Column: Transparent Teddy Bear Doctor (in front z-20) */}
             <div className="lg:col-span-4 flex justify-center items-end relative z-20">
               <img
                 src="/images/hero-teddy.png"
                 alt="MediCare HMS Doctor Mascot"
-                className="hero-teddy w-72 sm:w-80 lg:w-[460px] object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.65)] select-none"
+                className="hero-teddy w-72 sm:w-80 lg:w-[430px] object-contain drop-shadow-[0_28px_55px_rgba(0,0,0,0.65)] select-none"
               />
             </div>
 
-            {/* Right Column: Description + Giant CARE (behind bear z-10) */}
-            <div className="lg:col-span-4 flex flex-col justify-between lg:h-[560px] pb-8 text-center lg:text-left relative z-10 lg:-ml-28">
-              <div className="hero-copy lg:mt-28 lg:pl-16">
+            {/* Right Column: Description */}
+            <div className="lg:col-span-4 flex flex-col justify-start lg:h-[460px] pt-6 lg:pt-12 pb-8 text-center lg:text-right relative z-30">
+              <div className="hero-copy">
                 <p className="text-sm sm:text-base text-white/85 max-w-xs mx-auto lg:ml-auto lg:mr-0 leading-relaxed">
                   Whether you are seeking healthcare excellence, modern operations, or comprehensive care transformation.
                 </p>
-              </div>
-              <div className="overflow-hidden mt-6 lg:mt-0">
-                <div className="hero-word font-['Playfair_Display',serif] text-7xl sm:text-8xl lg:text-[140px] xl:text-[175px] font-black tracking-tight text-[#FF791F] leading-[0.85] select-none lg:text-right drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)]">
-                  CARE
-                </div>
               </div>
             </div>
           </div>
