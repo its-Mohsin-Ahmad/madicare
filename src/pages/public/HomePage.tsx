@@ -7,6 +7,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { Button } from '../../components/common/Button';
+import { HexGridBackground } from '../../components/common/HexGridBackground';
 
 const ARC_CARDS = [
   { title: 'Book Appointments', desc: 'Schedule your visit with ease.', img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=400&q=80' },
@@ -62,6 +63,7 @@ const TESTIMONIALS = [
 export const HomePage: React.FC = () => {
   const heroRef = useRef<HTMLElement>(null);
   const [activeIdx, setActiveIdx] = React.useState(2);
+  const [mousePos, setMousePos] = React.useState({ x: 0, y: 0, active: false });
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -126,8 +128,14 @@ export const HomePage: React.FC = () => {
     <div ref={heroRef as any} className="overflow-hidden">
       {/* 1. HERO SECTION */}
       <section
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+        }}
+        onMouseLeave={() => setMousePos((p) => ({ ...p, active: false }))}
         className="relative bg-[#07182D] text-white min-h-[60vh] flex items-end pt-6 pb-0 overflow-hidden"
       >
+        <HexGridBackground mousePos={mousePos} />
         {/* Radial glows matching reference */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-[#FF791F]/12 blur-[110px]" />
